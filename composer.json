@@ -35,7 +35,7 @@
         "cweagans/composer-patches": "^1.6.0",
         "drupal/core-composer-scaffold": "^10.6",
         "oomphinc/composer-installers-extender": "^1.1 || ^2",
-        "dxpr/lightning_dxpr": "4.x-dev",
+        "dxpr/lightning_dxpr": "5.x-dev",
         "dxpr/dxpr_builder_e": "^0.0.2"
     },
     "require-dev": {
