@@ -17,7 +17,7 @@ jobs:
 
   # to be available when upstream repo triggers the event
   payload:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
     - name: wait 3m when triggered by upstream
@@ -35,24 +35,24 @@ jobs:
         REPO_GITHUB_SHA: ${{ github.event.client_payload.repository.GITHUB_SHA }}
 
   composer-1:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     needs: [payload]
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v6
 
     - name: composer install -vvv
       run: |
-        docker-compose run --rm composer-1
+        docker compose run --rm composer-1
 
 
   composer-2:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     needs: [payload]
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v6
 
     - name: composer install -vvv
       run: |
-        docker-compose run --rm composer-2
+        docker compose run --rm composer-2
